@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IISJ My Body Flip Book</title>
+    <style>
+        :root {
+            --primary: #0288d1;
+            --secondary: #4caf50;
+            --accent: #9c27b0;
+            --header-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            margin: 0;
+            background-color: #f4f7f6;
+            overflow-x: hidden;
+            touch-action: none;
+        }
+
+        /* Navigation Tabs */
+        nav {
+            display: flex;
+            justify-content: center;
+            background: var(--header-bg);
+            padding: 10px;
+            gap: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .tab-btn {
+            padding: 8px 12px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            background: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Page Layout */
+        .page {
+            display: none;
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes slideIn {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Banner Style */
+        .banner-img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #status-bar {
+            height: 30px;
+            margin: 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Game Elements */
+        .bank {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .draggable {
+            padding: 10px 18px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            cursor: move;
+            user-select: none;
+            box-shadow: 0 4px #00000022;
+        }
+
+        .c-ext { background: var(--secondary); }
+        .c-sns { background: #ff9800; }
+        .c-int { background: var(--accent); }
+
+        .drop-target {
+            border: 2px dashed #999;
+            background: rgba(255,255,255,0.8);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* External Page Specifics */
+        .img-wrap { position: relative; width: 280px; margin: auto; }
+        .girl-img { width: 100%; border-radius: 10px; }
+
+        /* List Rows */
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <button class="tab-btn active" onclick="goToPage(0)">1. Welcome</button>
+    <button class="tab-btn" onclick="goToPage(1)">2. Body</button>
+    <button class="tab-btn" onclick="goToPage(2)">3. Senses</button>
+    <button class="tab-btn" onclick="goToPage(3)">4. Internal</button>
+</nav>
+
+<div id="status-bar"></div>
+
+<div id="pg0" class="page active">
+    <img src="image.png" alt="IISJ Banner" class="banner-img">
+    <h1 style="color: var(--primary);">My Body Flip Book</h1>
+    <p>Welcome, little learners! Let's explore our body together.</p>
+    <button onclick="goToPage(1)" style="padding: 15px 30px; font-size: 20px; border-radius: 30px; background: var(--primary); color: white; border: none; cursor: pointer;">Start Learning ➔</button>
+</div>
+
+<div id="pg1" class="page">
+    <h2>External Body Parts</h2>
+    <div class="bank" id="bank1">
+        <div class="draggable c-ext" data-id="head">HEAD</div>
+        
+        <div class="draggable c-ext" data-id="hand">HAND</div>
+        <div class="draggable c-ext" data-id="leg">LEG</div>
+        <div class="draggable c-ext" data-id="foot">FOOT</div>
+    </div>
+    <div class="img-wrap">
+        <img src="girl.png" class="girl-img">
+        <div class="drop-target" style="position:absolute; top:12%; left:35%; width:80px; height:35px" data-match="head"></div>
+        
+        <div class="drop-target" style="position:absolute; top:52%; left:2%;  width:80px; height:35px" data-match="hand"></div>
+        <div class="drop-target" style="position:absolute; top:70%; left:55%; width:80px; height:35px" data-match="leg"></div>
+        <div class="drop-target" style="position:absolute; top:88%; left:35%; width:80px; height:35px" data-match="foot"></div>
+    </div>
+</div>
+
+<div id="pg2" class="page">
+    <h2>Our 5 Senses</h2>
+    <div class="bank" id="bank2">
+        <div class="draggable c-sns" data-id="smell">SMELL</div>
+        <div class="draggable c-sns" data-id="see">SEE</div>
+        <div class="draggable c-sns" data-id="hear">HEAR</div>
+        <div class="draggable c-sns" data-id="taste">TASTE</div>
+        <div class="draggable c-sns" data-id="touch">TOUCH</div>
+    </div>
+    <div style="max-width:350px; margin:auto">
+        <div class="row"><span>👃 Nose</span><div class="drop-target" style="width:100px; height:40px" data-match="smell"></div></div>
+        <div class="row"><span>👀 Eyes</span><div class="drop-target" style="width:100px; height:40px" data-match="see"></div></div>
+        <div class="row"><span>👂 Ears</span><div class="drop-target" style="width:100px; height:40px" data-match="hear"></div></div>
+        <div class="row"><span>👅 Tongue</span><div class="drop-target" style="width:100px; height:40px" data-match="taste"></div></div>
+        <div class="row"><span>✋ Skin</span><div class="drop-target" style="width:100px; height:40px" data-match="touch"></div></div>
+    </div>
+</div>
+
+<div id="pg3" class="page">
+    <h2>Inside My Body</h2>
+    <div class="bank" id="bank3">
+        <div class="draggable c-int" data-id="brain">BRAIN</div>
+        <div class="draggable c-int" data-id="heart">HEART</div>
+        <div class="draggable c-int" data-id="lungs">LUNGS</div>
+        <div class="draggable c-int" data-id="stomach">STOMACH</div>
+    </div>
+    <div style="max-width:350px; margin:auto">
+        <div class="row"><span> Think</span><div class="drop-target" style="width:100px; height:40px" data-match="brain"></div></div>
+        <div class="row"><span> Pump</span><div class="drop-target" style="width:100px; height:40px" data-match="heart"></div></div>
+        <div class="row"><span> Breathe</span><div class="drop-target" style="width:100px; height:40px" data-match="lungs"></div></div>
+        <div class="row"><span> Digest</span><div class="drop-target" style="width:100px; height:40px" data-match="stomach"></div></div>
+    </div>
+</div>
+
+<script>
+    let activeItem = null;
+    let offset = { x: 0, y: 0 };
+
+    function goToPage(idx) {
+        document.querySelectorAll('.page').forEach((p, i) => p.classList.toggle('active', i === idx));
+        document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+        document.getElementById('status-bar').innerText = idx === 0 ? "" : "Drag to the boxes!";
+        document.getElementById('status-bar').style.color = "black";
+        if(idx > 0) shuffleBank('bank' + idx);
+    }
+
+    function shuffleBank(id) {
+        const b = document.getElementById(id);
+        for (let i = b.children.length; i >= 0; i--) b.appendChild(b.children[Math.random() * i | 0]);
+    }
+
+    function getPos(e) {
+        const t = e.touches ? e.touches[0] : e;
+        return { x: t.clientX, y: t.clientY };
+    }
+
+    function startDrag(e) {
+        if (!e.target.classList.contains('draggable')) return;
+        activeItem = e.target;
+        const p = getPos(e);
+        const r = activeItem.getBoundingClientRect();
+        offset.x = p.x - r.left;
+        offset.y = p.y - r.top;
+        activeItem.style.position = 'fixed';
+        activeItem.style.width = r.width + 'px';
+        activeItem.style.zIndex = 2000;
+        move(p.x, p.y);
+    }
+
+    function move(x, y) {
+        activeItem.style.left = (x - offset.x) + 'px';
+        activeItem.style.top = (y - offset.y) + 'px';
+    }
+
+    function handleMove(e) {
+        if (!activeItem) return;
+        if (e.cancelable) e.preventDefault();
+        const p = getPos(e);
+        move(p.x, p.y);
+    }
+
+    function handleEnd(e) {
+        if (!activeItem) return;
+        const p = getPos(e.changedTouches ? e.changedTouches[0] : e);
+        const target = document.elementsFromPoint(p.x, p.y).find(el => el.classList.contains('drop-target'));
+
+        if (target && target.dataset.match === activeItem.dataset.id) {
+            target.innerHTML = `<span style="color:green; font-weight:bold">${activeItem.innerText}</span>`;
+            target.style.background = "#e8f5e9";
+            target.style.border = "none";
+            activeItem.remove();
+            document.getElementById('status-bar').innerText = "Correct! ✨";
+            document.getElementById('status-bar').style.color = "green";
+        } else {
+            activeItem.style.position = 'relative';
+            activeItem.style.left = 'auto'; activeItem.style.top = 'auto';
+            activeItem.style.width = 'auto'; activeItem.style.zIndex = 10;
+            document.getElementById('status-bar').innerText = "Try again! ❌";
+            document.getElementById('status-bar').style.color = "red";
+        }
+        activeItem = null;
+    }
+
+    document.addEventListener('mousedown', startDrag);
+    document.addEventListener('touchstart', startDrag, {passive:false});
+    document.addEventListener('mousemove', handleMove);
+    document.addEventListener('touchmove', handleMove, {passive:false});
+    document.addEventListener('mouseup', handleEnd);
+    document.addEventListener('touchend', handleEnd);
+</script>
+
+</body>
+</html>
